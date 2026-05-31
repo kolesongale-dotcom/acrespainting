@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Acres Painting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 72px 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .service-block:last-of-type { border-bottom: none; }
+    .service-block--reverse .service-block__text { order: 2; }
+    .service-block--reverse .service-block__visual { order: 1; }
+
+    .service-block__text h2 { margin-bottom: 16px; }
+    .service-block__text p  { margin-bottom: 14px; font-size: 0.97rem; }
+
+    .service-block__includes {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--cream-dark);
+    }
+    .service-block__includes h4 {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+    .service-block__includes ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .service-block__includes li {
+      background: var(--cream-dark);
+      color: var(--green);
+      font-size: 0.83rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .service-block__visual {
+      background: var(--green);
+      border-radius: 12px;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245,240,232,0.3);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 720px) {
+      .service-block {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 48px 0;
+      }
+      .service-block--reverse .service-block__text { order: 1; }
+      .service-block--reverse .service-block__visual { order: 2; }
+      .service-block__visual { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">Acres <span>Painting</span></a>
+      <div class="navbar__toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="tag" style="color:#8fc4a8;">What We Offer</span>
+      <h1>Our Services</h1>
+      <p>Professional painting for every part of your home — done right, done clean, done on time.</p>
+    </div>
+  </section>
+
+  <!-- SERVICE BLOCKS -->
+  <div class="container">
+
+    <!-- Interior -->
+    <div class="service-block" id="interior">
+      <div class="service-block__text">
+        <span class="tag">Interior Painting</span>
+        <h2>Fresh Walls, Fresh Start</h2>
+        <p>We transform the inside of your home with clean, even coats and razor-sharp lines. Our interior painting process includes thorough prep — patching holes, sanding rough spots, and properly masking trim — so the finish looks flawless.</p>
+        <p>Whether you're changing up a single room or repainting your whole home, we protect your floors and furniture and clean up completely when we're done.</p>
+        <div class="service-block__includes">
+          <h4>Includes</h4>
+          <ul>
+            <li>Living rooms & bedrooms</li>
+            <li>Kitchens & bathrooms</li>
+            <li>Ceilings & trim</li>
+            <li>Accent walls</li>
+            <li>Stairwells & hallways</li>
+          </ul>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px;">Get an Estimate</a>
+      </div>
+      <div class="service-block__visual">[ Add interior photo ]</div>
+    </div>
+
+    <!-- Exterior -->
+    <div class="service-block service-block--reverse" id="exterior">
+      <div class="service-block__text">
+        <span class="tag">Exterior Painting</span>
+        <h2>Curb Appeal That Lasts</h2>
+        <p>Your home's exterior takes a beating year-round. We properly clean, prime, and paint every surface to create a finish that not only looks great but holds up against weather, UV, and moisture.</p>
+        <p>We take our time on prep — scraping, sanding, caulking gaps — because we know that's where lasting results come from.</p>
+        <div class="service-block__includes">
+          <h4>Includes</h4>
+          <ul>
+            <li>Siding & trim</li>
+            <li>Doors & shutters</li>
+            <li>Garages & porches</li>
+            <li>Fascia & soffits</li>
+            <li>Fences & railings</li>
+          </ul>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px;">Get an Estimate</a>
+      </div>
+      <div class="service-block__visual">[ Add exterior photo ]</div>
+    </div>
+
+    <!-- Cabinets -->
+    <div class="service-block" id="cabinets">
+      <div class="service-block__text">
+        <span class="tag">Cabinet Painting</span>
+        <h2>Kitchen Refresh Without the Renovation</h2>
+        <p>Cabinet painting is one of the highest-impact upgrades you can make to your home. A properly done cabinet paint job looks and feels brand new — and costs a fraction of a full replacement.</p>
+        <p>We remove doors and hardware, sand thoroughly, apply a bonding primer, and spray a smooth topcoat for a factory-like finish that won't chip or peel.</p>
+        <div class="service-block__includes">
+          <h4>Includes</h4>
+          <ul>
+            <li>Kitchen cabinets</li>
+            <li>Bathroom vanities</li>
+            <li>Built-ins & shelving</li>
+            <li>Hardware reinstallation</li>
+          </ul>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px;">Get an Estimate</a>
+      </div>
+      <div class="service-block__visual">[ Add cabinet photo ]</div>
+    </div>
+
+    <!-- Deck Staining -->
+    <div class="service-block service-block--reverse" id="deck">
+      <div class="service-block__text">
+        <span class="tag">Deck Staining</span>
+        <h2>Protect and Beautify Your Outdoor Space</h2>
+        <p>A well-stained deck doesn't just look great — it's protected from moisture, sun, and foot traffic. We power wash, sand, and apply quality stain that penetrates deep and keeps your deck looking its best for years.</p>
+        <p>We'll help you choose the right stain color and opacity level for your deck's wood type and your home's style.</p>
+        <div class="service-block__includes">
+          <h4>Includes</h4>
+          <ul>
+            <li>Power washing & prep</li>
+            <li>Sanding & cleaning</li>
+            <li>Solid or semi-transparent stain</li>
+            <li>Railings & stairs</li>
+          </ul>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px;">Get an Estimate</a>
+      </div>
+      <div class="service-block__visual">[ Add deck photo ]</div>
+    </div>
+
+  </div>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="container">
+      <span class="tag" style="color:#8fc4a8;">Not Sure What You Need?</span>
+      <h2>Let's Talk</h2>
+      <p>We're happy to walk through your project and help you figure out the best path forward. No pressure.</p>
+      <a href="contact.html" class="btn btn-outline">Get a Free Estimate</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name">Acres Painting</div>
+          <p class="footer__tagline">Professional painting services with an eye for detail and a commitment to quality you can count on.</p>
+          <div class="footer__social" style="margin-top:20px;">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@acrespainting.com">info@acrespainting.com</a></li>
+            <li><a href="contact.html">Request an Estimate</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Acres Painting. All rights reserved.</span>
+        <span>Built with care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

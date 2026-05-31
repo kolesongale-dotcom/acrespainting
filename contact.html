@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Acres Painting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Left: Info + Social */
+    .contact-info h2 { margin-bottom: 14px; }
+    .contact-info p  { margin-bottom: 28px; font-size: 0.97rem; }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .contact-detail__icon {
+      font-size: 1.25rem;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--cream-dark);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-detail__text strong {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 3px;
+    }
+    .contact-detail__text span {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+    }
+    .contact-detail__text a {
+      color: var(--green);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      transition: text-decoration-color var(--transition);
+    }
+    .contact-detail__text a:hover { text-decoration-color: var(--green); }
+
+    /* Social buttons */
+    .social-section { margin-top: 36px; }
+    .social-section h4 {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+    .social-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      border: 1.5px solid;
+    }
+    .social-btn--fb   { color: #1877F2; border-color: #1877F2; }
+    .social-btn--ig   { color: #E1306C; border-color: #E1306C; }
+    .social-btn--yt   { color: #FF0000; border-color: #FF0000; }
+    .social-btn:hover { opacity: 0.75; }
+
+    /* Right: Estimate Form */
+    .estimate-form-card {
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 12px;
+      padding: 40px 36px;
+      box-shadow: var(--shadow);
+    }
+    .estimate-form-card h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .estimate-form-card .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 11px 14px;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      color: var(--text-dark);
+      background: var(--cream);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--green); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-note {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--green);
+    }
+
+    .form-submit { width: 100%; font-size: 1rem; padding: 15px; }
+
+    @media (max-width: 860px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .estimate-form-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">Acres <span>Painting</span></a>
+      <div class="navbar__toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html" class="active">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="tag" style="color:#8fc4a8;">Get in Touch</span>
+      <h1>Contact Us</h1>
+      <p>Request a free estimate or reach out with any questions — we'd love to hear about your project.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT LAYOUT -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- LEFT: Info + Social -->
+        <div class="contact-info">
+          <span class="tag">Get in Touch</span>
+          <h2>Let's Talk About Your Project</h2>
+          <p>Fill out the estimate form and we'll draft a detailed quote based on the info you provide. We'll follow up within 24 hours to confirm details.</p>
+
+          <div class="contact-detail">
+            <div class="contact-detail__icon">📧</div>
+            <div class="contact-detail__text">
+              <strong>Email</strong>
+              <span><a href="mailto:info@acrespainting.com">info@acrespainting.com</a></span>
+            </div>
+          </div>
+
+          <!-- Social Media Section -->
+          <div class="social-section">
+            <h4>Follow Us</h4>
+            <div class="social-buttons">
+              <!--
+                PASTE YOUR SOCIAL LINKS BELOW when they're ready.
+                Replace href="#" with your actual profile URL.
+              -->
+              <a href="#" class="social-btn social-btn--fb" target="_blank" rel="noopener">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                Facebook
+              </a>
+              <a href="#" class="social-btn social-btn--ig" target="_blank" rel="noopener">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                Instagram
+              </a>
+              <a href="#" class="social-btn social-btn--yt" target="_blank" rel="noopener">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+                YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Estimate Form -->
+        <div class="estimate-form-card">
+          <span class="tag">Free Estimate</span>
+          <h2>Request an Estimate</h2>
+          <p class="subtitle">Fill out the form below. Clicking "Send Estimate Request" will open your email app with a pre-drafted message ready to send.</p>
+
+          <div class="form-note">
+            💡 This will open your email client with your information pre-filled. Just hit send — and we'll follow up shortly.
+          </div>
+
+          <form id="estimateForm" onsubmit="sendEstimateEmail(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" required placeholder="Jane" />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" required placeholder="Smith" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" required placeholder="jane@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="(555) 000-0000" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Property Address</label>
+              <input type="text" id="address" placeholder="123 Main St, City, State" />
+            </div>
+
+            <div class="form-group">
+              <label for="serviceType">Service Needed *</label>
+              <select id="serviceType" required>
+                <option value="" disabled selected>Select a service…</option>
+                <option value="Interior Painting">Interior Painting</option>
+                <option value="Exterior Painting">Exterior Painting</option>
+                <option value="Cabinet Painting">Cabinet Painting</option>
+                <option value="Deck Staining">Deck Staining</option>
+                <option value="Multiple / Not Sure">Multiple / Not Sure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="projectDetails">Project Details</label>
+              <textarea id="projectDetails" placeholder="Describe your project — number of rooms, square footage, any specific areas, timeline, etc."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="timeline">Desired Timeline</label>
+              <select id="timeline">
+                <option value="" disabled selected>When are you hoping to start?</option>
+                <option value="ASAP">As soon as possible</option>
+                <option value="1-2 months">Within 1–2 months</option>
+                <option value="3-6 months">Within 3–6 months</option>
+                <option value="Just exploring">Just exploring options</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">Send Estimate Request →</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name">Acres Painting</div>
+          <p class="footer__tagline">Professional painting services with an eye for detail and a commitment to quality you can count on.</p>
+          <div class="footer__social" style="margin-top:20px;">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@acrespainting.com">info@acrespainting.com</a></li>
+            <li><a href="contact.html">Request an Estimate</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Acres Painting. All rights reserved.</span>
+        <span>Built with care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Estimate form → pre-drafted mailto
+    function sendEstimateEmail(e) {
+      e.preventDefault();
+
+      const first    = document.getElementById('firstName').value.trim();
+      const last     = document.getElementById('lastName').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const phone    = document.getElementById('phone').value.trim() || 'Not provided';
+      const address  = document.getElementById('address').value.trim() || 'Not provided';
+      const service  = document.getElementById('serviceType').value;
+      const details  = document.getElementById('projectDetails').value.trim() || 'No additional details provided.';
+      const timeline = document.getElementById('timeline').value || 'Not specified';
+
+      const subject = encodeURIComponent(`Estimate Request – ${first} ${last}`);
+
+      const body = encodeURIComponent(
+`Hi Acres Painting,
+
+I'd like to request a free estimate for my project. Here are my details:
+
+Name:     ${first} ${last}
+Email:    ${email}
+Phone:    ${phone}
+Address:  ${address}
+
+Service Requested: ${service}
+Desired Timeline:  ${timeline}
+
+Project Details:
+${details}
+
+Please feel free to reach out to schedule a time to walk through the project.
+
+Thank you,
+${first} ${last}`
+      );
+
+      // ── UPDATE THIS EMAIL ADDRESS once your @acrespainting.com email is set up ──
+      const toEmail = 'info@acrespainting.com';
+
+      window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
+    }
+  </script>
+
+</body>
+</html>
