@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tell Us About Your Project | Acres Painting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .survey-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 12px;
+      padding: 44px 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .survey-intro { text-align: center; margin-bottom: 36px; }
+    .survey-intro p { margin-top: 10px; }
+
+    .survey-question {
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .survey-question:last-of-type { border-bottom: none; }
+
+    .survey-question label.q-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+    .survey-question .q-number {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--green-light);
+      margin-bottom: 4px;
+    }
+
+    /* Rating scale (1–5) */
+    .scale-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .scale-option {
+      flex: 1;
+      min-width: 78px;
+    }
+    .scale-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .scale-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .scale-option label span.num {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--green);
+    }
+    .scale-option input:checked + label {
+      border-color: var(--green);
+      background: var(--cream);
+    }
+    .scale-option input:checked + label span.num { color: var(--green); }
+
+    /* NPS 0–10 scale */
+    .nps-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nps-option { flex: 1; min-width: 42px; }
+    .nps-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .nps-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-mid);
+      transition: all var(--transition);
+    }
+    .nps-option input:checked + label {
+      border-color: var(--green);
+      background: var(--green);
+      color: var(--cream);
+    }
+    .nps-scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      margin-top: 8px;
+    }
+
+    .survey-question textarea,
+    .survey-question input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      color: var(--text-dark);
+      background: var(--cream);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .survey-question textarea:focus,
+    .survey-question input[type="text"]:focus { border-color: var(--green); }
+    .survey-question textarea { resize: vertical; min-height: 90px; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-mid);
+    }
+    .checkbox-row input { margin-top: 4px; }
+
+    .form-submit { width: 100%; font-size: 1rem; padding: 15px; }
+
+    /* Final review CTA question */
+    .review-question {
+      background: var(--green);
+      border-radius: 12px;
+      padding: 36px 32px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .review-question .q-number { color: #8fc4a8; }
+    .review-question h3 { color: var(--cream); margin-bottom: 8px; }
+    .review-question p { color: var(--cream-dark); margin-bottom: 22px; }
+    .review-stars { font-size: 1.6rem; letter-spacing: 4px; margin-bottom: 18px; color: #f4c542; }
+
+    @media (max-width: 600px) {
+      .survey-card { padding: 30px 20px; }
+      .nps-option { min-width: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">Acres <span>Painting</span></a>
+      <div class="navbar__toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="tag" style="color:#8fc4a8;">We'd Love Your Feedback</span>
+      <h1>How Did We Do?</h1>
+      <p>Your project just wrapped up — thank you for choosing Acres Painting! This will take about 2 minutes.</p>
+    </div>
+  </section>
+
+  <!-- SURVEY -->
+  <section class="section">
+    <div class="container">
+      <div class="survey-card">
+
+        <div class="survey-intro">
+          <span class="tag">Customer Feedback</span>
+          <h2>Tell Us About Your Project</h2>
+          <p>Your honest feedback helps us improve and helps other homeowners feel confident choosing us.</p>
+        </div>
+
+        <form id="surveyForm" onsubmit="sendSurveyEmail(event)">
+
+          <div class="survey-question">
+            <span class="q-number">QUESTION 1</span>
+            <label class="q-label">Overall, how satisfied are you with your completed project?</label>
+            <div class="scale-row" id="q1">
+              <div class="scale-option"><input type="radio" name="q1" id="q1-1" value="1 - Very Dissatisfied" required><label for="q1-1"><span class="num">1</span>Very Dissatisfied</label></div>
+              <div class="scale-option"><input type="radio" name="q1" id="q1-2" value="2 - Dissatisfied"><label for="q1-2"><span class="num">2</span>Dissatisfied</label></div>
+              <div class="scale-option"><input type="radio" name="q1" id="q1-3" value="3 - Neutral"><label for="q1-3"><span class="num">3</span>Neutral</label></div>
+              <div class="scale-option"><input type="radio" name="q1" id="q1-4" value="4 - Satisfied"><label for="q1-4"><span class="num">4</span>Satisfied</label></div>
+              <div class="scale-option"><input type="radio" name="q1" id="q1-5" value="5 - Very Satisfied"><label for="q1-5"><span class="num">5</span>Very Satisfied</label></div>
+            </div>
+          </div>
+
+          <div class="survey-question">
+            <span class="q-number">QUESTION 2</span>
+            <label class="q-label">How would you rate the quality of the painting work?</label>
+            <div class="scale-row" id="q2">
+              <div class="scale-option"><input type="radio" name="q2" id="q2-1" value="1 - Poor" required><label for="q2-1"><span class="num">1</span>Poor</label></div>
+              <div class="scale-option"><input type="radio" name="q2" id="q2-2" value="2 - Fair"><label for="q2-2"><span class="num">2</span>Fair</label></div>
+              <div class="scale-option"><input type="radio" name="q2" id="q2-3" value="3 - Good"><label for="q2-3"><span class="num">3</span>Good</label></div>
+              <div class="scale-option"><input type="radio" name="q2" id="q2-4" value="4 - Great"><label for="q2-4"><span class="num">4</span>Great</label></div>
+              <div class="scale-option"><input type="radio" name="q2" id="q2-5" value="5 - Excellent"><label for="q2-5"><span class="num">5</span>Excellent</label></div>
+            </div>
+          </div>
+
+          <div class="survey-question">
+            <span class="q-number">QUESTION 3</span>
+            <label class="q-label">Did our crew arrive on time and complete the work within the agreed timeline?</label>
+            <div class="scale-row" id="q3">
+              <div class="scale-option"><input type="radio" name="q3" id="q3-1" value="1 - Not at all" required><label for="q3-1"><span class="num">1</span>Not at all</label></div>
+              <div class="scale-option"><input type="radio" name="q3" id="q3-2" value="2 - Somewhat late"><label for="q3-2"><span class="num">2</span>Somewhat late</label></div>
+              <div class="scale-option"><input type="radio" name="q3" id="q3-3" value="3 - Mostly on time"><label for="q3-3"><span class="num">3</span>Mostly on time</label></div>
+              <div class="scale-option"><input type="radio" name="q3" id="q3-4" value="4 - On time"><label for="q3-4"><span class="num">4</span>On time</label></div>
+              <div class="scale-option"><input type="radio" name="q3" id="q3-5" value="5 - Ahead of schedule"><label for="q3-5"><span class="num">5</span>Ahead of schedule</label></div>
+            </div>
+          </div>
+
+          <div class="survey-question">
+            <span class="q-number">QUESTION 4</span>
+            <label class="q-label">How would you rate our crew's professionalism and job-site cleanliness?</label>
+            <div class="scale-row" id="q4">
+              <div class="scale-option"><input type="radio" name="q4" id="q4-1" value="1 - Poor" required><label for="q4-1"><span class="num">1</span>Poor</label></div>
+              <div class="scale-option"><input type="radio" name="q4" id="q4-2" value="2 - Fair"><label for="q4-2"><span class="num">2</span>Fair</label></div>
+              <div class="scale-option"><input type="radio" name="q4" id="q4-3" value="3 - Good"><label for="q4-3"><span class="num">3</span>Good</label></div>
+              <div class="scale-option"><input type="radio" name="q4" id="q4-4" value="4 - Great"><label for="q4-4"><span class="num">4</span>Great</label></div>
+              <div class="scale-option"><input type="radio" name="q4" id="q4-5" value="5 - Excellent"><label for="q4-5"><span class="num">5</span>Excellent</label></div>
+            </div>
+          </div>
+
+          <div class="survey-question">
+            <span class="q-number">QUESTION 5</span>
+            <label class="q-label">How satisfied were you with communication throughout the project?</label>
+            <div class="scale-row" id="q5">
+              <div class="scale-option"><input type="radio" name="q5" id="q5-1" value="1 - Very Dissatisfied" required><label for="q5-1"><span class="num">1</span>Very Dissatisfied</label></div>
+              <div class="scale-option"><input type="radio" name="q5" id="q5-2" value="2 - Dissatisfied"><label for="q5-2"><span class="num">2</span>Dissatisfied</label></div>
+              <div class="scale-option"><input type="radio" name="q5" id="q5-3" value="3 - Neutral"><label for="q5-3"><span class="num">3</span>Neutral</label></div>
+              <div class="scale-option"><input type="radio" name="q5" id="q5-4" value="4 - Satisfied"><label for="q5-4"><span class="num">4</span>Satisfied</label></div>
+              <div class="scale-option"><input type="radio" name="q5" id="q5-5" value="5 - Very Satisfied"><label for="q5-5"><span class="num">5</span>Very Satisfied</label></div>
+            </div>
+          </div>
+
+          <div class="survey-question">
+            <span class="q-number">QUESTION 6</span>
+            <label class="q-label">Did you feel the project was a good value for the price?</label>
+            <div class="scale-row" id="q6">
+              <div class="scale-option"><input type="radio" name="q6" id="q6-1" value="1 - Not at all" required><label for="q6-1"><span class="num">1</span>Not at all</label></div>
+              <div class="scale-option"><input type="radio" name="q6" id="q6-2" value="2 - Somewhat"><label for="q6-2"><span class="num">2</span>Somewhat</label></div>
+              <div class="scale-option"><input type="radio" name="q6" id="q6-3" value="3 - Fair value"><label for="q6-3"><span class="num">3</span>Fair value</label></div>
+              <div class="scale-option"><input type="radio" name="q6" id="q6-4" value="4 - Good value"><label for="q6-4"><span class="num">4</span>Good value</label></div>
+              <div class="scale-option"><input type="radio" name="q6" id="q6-5" value="5 - Great value"><label for="q6-5"><span class="num">5</span>Great value</label></div>
+            </div>
+          </div>
+
+          <div class="survey-question">
+            <span class="q-number">QUESTION 7</span>
+            <label class="q-label">On a scale of 0–10, how likely are you to recommend Acres Painting to a friend or neighbor?</label>
+            <div class="nps-row" id="q7">
+              <div class="nps-option"><input type="radio" name="q7" id="q7-0" value="0" required><label for="q7-0">0</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-1" value="1"><label for="q7-1">1</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-2" value="2"><label for="q7-2">2</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-3" value="3"><label for="q7-3">3</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-4" value="4"><label for="q7-4">4</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-5" value="5"><label for="q7-5">5</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-6" value="6"><label for="q7-6">6</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-7" value="7"><label for="q7-7">7</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-8" value="8"><label for="q7-8">8</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-9" value="9"><label for="q7-9">9</label></div>
+              <div class="nps-option"><input type="radio" name="q7" id="q7-10" value="10"><label for="q7-10">10</label></div>
+            </div>
+            <div class="nps-scale-labels"><span>Not likely</span><span>Extremely likely</span></div>
+          </div>
+
+          <div class="survey-question">
+            <span class="q-number">QUESTION 8</span>
+            <label class="q-label" for="q8text">Is there anything we could have done better?</label>
+            <textarea id="q8text" placeholder="Optional — share any suggestions or areas for improvement."></textarea>
+          </div>
+
+          <div class="survey-question">
+            <span class="q-number">QUESTION 9</span>
+            <label class="q-label" for="q9text">Anything else you'd like to share about your experience?</label>
+            <textarea id="q9text" placeholder="Optional — a favorite part of the process, a compliment for the crew, anything at all."></textarea>
+            <div class="checkbox-row" style="margin-top:14px;">
+              <input type="checkbox" id="testimonialOk">
+              <label for="testimonialOk">You're welcome to quote my feedback above as a testimonial on your website or marketing materials.</label>
+            </div>
+          </div>
+
+          <div class="survey-question" style="border-bottom:none; padding-bottom:0;">
+            <span class="q-number">YOUR NAME</span>
+            <input type="text" id="respondentName" placeholder="First and last name (optional)">
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit">Submit Feedback →</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL QUESTION: GOOGLE REVIEW CTA -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="survey-card review-question">
+        <span class="q-number">QUESTION 10 — LAST ONE!</span>
+        <div class="review-stars">★★★★★</div>
+        <h3>Would you share your experience on Google?</h3>
+        <p>If you enjoyed working with us, a quick Google review helps other homeowners in your neighborhood find us — and means the world to our small team.</p>
+        <!--
+          UPDATE THIS LINK with your real Google Business Profile review link, e.g.:
+          https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID
+          (Find it in your Google Business Profile dashboard under "Get more reviews" / "Ask for reviews".)
+        -->
+        <a href="YOUR_GOOGLE_REVIEW_LINK" target="_blank" rel="noopener" class="btn btn-outline">Leave Us a Google Review →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name">Acres Painting</div>
+          <p class="footer__tagline">Professional painting services with an eye for detail and a commitment to quality you can count on.</p>
+          <div class="footer__social" style="margin-top:20px;">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@acrespainting.com">info@acrespainting.com</a></li>
+            <li><a href="contact.html">Request an Estimate</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Acres Painting. All rights reserved.</span>
+        <span>Built with care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Survey → pre-drafted mailto (site has no backend, mirrors the estimate form on contact.html)
+    function sendSurveyEmail(e) {
+      e.preventDefault();
+
+      const getChecked = (name) => {
+        const el = document.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : 'No answer';
+      };
+
+      const name            = document.getElementById('respondentName').value.trim() || 'Not provided';
+      const overall         = getChecked('q1');
+      const quality         = getChecked('q2');
+      const timeliness      = getChecked('q3');
+      const professionalism = getChecked('q4');
+      const communication   = getChecked('q5');
+      const value           = getChecked('q6');
+      const nps             = getChecked('q7');
+      const improve         = document.getElementById('q8text').value.trim() || 'No response';
+      const other           = document.getElementById('q9text').value.trim() || 'No response';
+      const testimonialOk   = document.getElementById('testimonialOk').checked ? 'Yes' : 'No';
+
+      const subject = encodeURIComponent(`Customer Survey Response – ${name}`);
+
+      const body = encodeURIComponent(
+`Customer Feedback Survey
+
+Name: ${name}
+
+1. Overall satisfaction: ${overall}
+2. Quality of work: ${quality}
+3. Timeliness: ${timeliness}
+4. Professionalism & cleanliness: ${professionalism}
+5. Communication: ${communication}
+6. Value for price: ${value}
+7. Likelihood to recommend (0-10): ${nps}
+
+8. What could we have done better?
+${improve}
+
+9. Anything else you'd like to share?
+${other}
+
+OK to use as testimonial: ${testimonialOk}`
+      );
+
+      const toEmail = 'info@acrespainting.com';
+      window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
+    }
+  </script>
+
+</body>
+</html>
