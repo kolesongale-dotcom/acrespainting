@@ -3,33 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gallery | Acres Painting</title>
-  <meta name="description" content="The Acres Painting portfolio has moved to our gallery page, where projects are organized by interior, exterior, cabinet painting and deck staining." />
-
-  <!-- The portfolio page was replaced by the gallery. This stub keeps old links,
-       bookmarks and indexed URLs working, and points search engines at the new page. -->
-  <link rel="canonical" href="https://acrespainting.com/gallery.html" />
-  <meta http-equiv="refresh" content="0; url=gallery.html" />
-
+  <title>Portfolio | Acres Painting</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Filter tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+    .filter-btn {
+      padding: 9px 22px;
+      border-radius: 24px;
+      border: 1.5px solid var(--green);
+      background: transparent;
+      color: var(--green);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    /* Photo grid */
+    .photo-grid {
+      columns: 3;
+      column-gap: 16px;
+    }
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--green);
+      position: relative;
+      cursor: pointer;
+    }
+    .photo-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .photo-item:hover img { transform: scale(1.04); }
+
+    /* Placeholder tiles (for when no photos yet) */
+    .photo-placeholder {
+      aspect-ratio: 4/3;
+      background: var(--green);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245,240,232,0.35);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      gap: 8px;
+      break-inside: avoid;
+    }
+    .photo-placeholder:nth-child(2n) { aspect-ratio: 3/4; }
+    .photo-placeholder:nth-child(3n) { aspect-ratio: 16/9; }
+    .photo-placeholder__icon { font-size: 1.6rem; opacity: 0.4; }
+
+    .empty-note {
+      text-align: center;
+      padding: 60px 24px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px dashed var(--cream-dark);
+    }
+    .empty-note p { margin-top: 12px; font-size: 0.95rem; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 6px; }
+    .lightbox__close {
+      position: absolute;
+      top: 20px; right: 28px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    @media (max-width: 860px) { .photo-grid { columns: 2; } }
+    @media (max-width: 560px) { .photo-grid { columns: 1; } }
+  </style>
 </head>
 <body>
-  <main id="main">
-    <section class="section">
-      <div class="container">
-        <div class="review-panel">
-          <h1>Our gallery has moved</h1>
-          <p>The portfolio now lives on our gallery page, organized by project type.</p>
-          <p style="margin-bottom:0;">
-            <a href="gallery.html" class="btn btn-primary">Go to the gallery</a>
-          </p>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">Acres <span>Painting</span></a>
+      <div class="navbar__toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="tag" style="color:#8fc4a8;">Our Work</span>
+      <h1>Portfolio</h1>
+      <p>A look at some of the projects we're proud of.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="interior">Interior</button>
+        <button class="filter-btn" data-filter="exterior">Exterior</button>
+        <button class="filter-btn" data-filter="cabinets">Cabinets</button>
+        <button class="filter-btn" data-filter="deck">Deck</button>
+      </div>
+
+      <!--
+        HOW TO ADD PHOTOS:
+        1. Create an "images" folder inside your website folder
+        2. Add your photos there (e.g., images/job1.jpg)
+        3. Replace the placeholder divs below with:
+           <div class="photo-item" data-category="interior">
+             <img src="images/job1.jpg" alt="Interior painting project" />
+           </div>
+
+        data-category options: interior | exterior | cabinets | deck
+      -->
+
+      <div class="photo-grid" id="photoGrid">
+        <!-- Placeholder tiles — replace with real photos -->
+        <div class="photo-placeholder" data-category="interior">
+          <span class="photo-placeholder__icon">🖼️</span>
+          <span>Interior Photo</span>
+        </div>
+        <div class="photo-placeholder" data-category="exterior">
+          <span class="photo-placeholder__icon">🏡</span>
+          <span>Exterior Photo</span>
+        </div>
+        <div class="photo-placeholder" data-category="cabinets">
+          <span class="photo-placeholder__icon">🚪</span>
+          <span>Cabinet Photo</span>
+        </div>
+        <div class="photo-placeholder" data-category="deck">
+          <span class="photo-placeholder__icon">🪵</span>
+          <span>Deck Photo</span>
+        </div>
+        <div class="photo-placeholder" data-category="interior">
+          <span class="photo-placeholder__icon">🖼️</span>
+          <span>Interior Photo</span>
+        </div>
+        <div class="photo-placeholder" data-category="exterior">
+          <span class="photo-placeholder__icon">🏡</span>
+          <span>Exterior Photo</span>
         </div>
       </div>
-    </section>
-  </main>
-  <script>window.location.replace('gallery.html');</script>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container">
+      <span class="tag" style="color:#8fc4a8;">Like What You See?</span>
+      <h2>Let's Work on Your Home Next</h2>
+      <p>Request a free estimate and we'll get back to you quickly.</p>
+      <a href="contact.html" class="btn btn-outline">Get a Free Estimate</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name">Acres Painting</div>
+          <p class="footer__tagline">Professional painting services with an eye for detail and a commitment to quality you can count on.</p>
+          <div class="footer__social" style="margin-top:20px;">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@acrespainting.com">info@acrespainting.com</a></li>
+            <li><a href="contact.html">Request an Estimate</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Acres Painting. All rights reserved.</span>
+        <span>Built with care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Filter tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('#photoGrid [data-category]');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        items.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = '';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox for real photos (photo-item class)
+    document.querySelectorAll('.photo-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const src = this.querySelector('img').src;
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightbox').classList.add('open');
+      });
+    });
+    document.getElementById('lightbox')?.addEventListener('click', function(e) {
+      if (e.target === this || e.target.classList.contains('lightbox__close')) {
+        this.classList.remove('open');
+      }
+    });
+  </script>
+
+  <!-- Lightbox (hidden by default) -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close">×</button>
+    <img id="lightboxImg" src="" alt="Portfolio photo" />
+  </div>
+
 </body>
 </html>

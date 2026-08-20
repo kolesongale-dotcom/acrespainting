@@ -3,234 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painting Services Montgomery County PA | Acres Painting</title>
-  <meta name="description" content="Interior painting, exterior painting, cabinet painting and deck staining for homes in Montgomery County and the Philadelphia suburbs. Free written estimates." />
-  <link rel="canonical" href="https://acrespainting.com/services.html" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Acres Painting" />
-  <meta property="og:title" content="Painting Services Montgomery County PA | Acres Painting" />
-  <meta property="og:description" content="Interior painting, exterior painting, cabinet painting and deck staining for homes in Montgomery County and the Philadelphia suburbs. Free written estimates." />
-  <meta property="og:url" content="https://acrespainting.com/services.html" />
-  <meta name="twitter:card" content="summary_large_image" />
-
+  <title>Services | Acres Painting</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 72px 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .service-block:last-of-type { border-bottom: none; }
+    .service-block--reverse .service-block__text { order: 2; }
+    .service-block--reverse .service-block__visual { order: 1; }
+
+    .service-block__text h2 { margin-bottom: 16px; }
+    .service-block__text p  { margin-bottom: 14px; font-size: 0.97rem; }
+
+    .service-block__includes {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--cream-dark);
+    }
+    .service-block__includes h4 {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+    .service-block__includes ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .service-block__includes li {
+      background: var(--cream-dark);
+      color: var(--green);
+      font-size: 0.83rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .service-block__visual {
+      background: var(--green);
+      border-radius: 12px;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245,240,232,0.3);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 720px) {
+      .service-block {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 48px 0;
+      }
+      .service-block--reverse .service-block__text { order: 1; }
+      .service-block--reverse .service-block__visual { order: 2; }
+      .service-block__visual { min-height: 200px; }
+    }
+  </style>
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to main content</a>
-
   <!-- NAVBAR -->
-  <nav class="navbar" aria-label="Main navigation">
+  <nav class="navbar">
     <div class="container navbar__inner">
       <a href="index.html" class="navbar__logo">Acres <span>Painting</span></a>
-      <button class="navbar__toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="navbar__toggle" id="navToggle"><span></span><span></span><span></span></div>
       <ul class="navbar__links" id="navLinks">
         <li><a href="index.html">Home</a></li>
-        <li><a href="services.html" class="active" aria-current="page">Services</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="reviews.html">Reviews</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="contact.html" class="navbar__cta">Get a Free Estimate</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
       </ul>
-    </div>
-  </nav>
-
-  <main id="main">
-
-  <!-- BREADCRUMBS -->
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <div class="container">
-      <ol>
-        <li><a href="index.html">Home</a></li>
-        <li><span aria-current="page">Services</span></li>
-      </ol>
     </div>
   </nav>
 
   <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
-      <span class="tag">What We Offer</span>
-      <h1>Painting Services in Montgomery County, PA</h1>
-      <p>Interior painting, exterior painting, cabinet painting, and deck staining for homes across the Philadelphia suburbs.</p>
+      <span class="tag" style="color:#8fc4a8;">What We Offer</span>
+      <h1>Our Services</h1>
+      <p>Professional painting for every part of your home — done right, done clean, done on time.</p>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="tag">Our Services</span>
-        <h2>Four Things, Done Properly</h2>
-        <p>We&rsquo;d rather do a short list of things well than a long list adequately. Every one of these follows the same order: prep it right, protect what&rsquo;s around it, finish it clean.</p>
+  <!-- SERVICE BLOCKS -->
+  <div class="container">
+
+    <!-- Interior -->
+    <div class="service-block" id="interior">
+      <div class="service-block__text">
+        <span class="tag">Interior Painting</span>
+        <h2>Fresh Walls, Fresh Start</h2>
+        <p>We transform the inside of your home with clean, even coats and razor-sharp lines. Our interior painting process includes thorough prep — patching holes, sanding rough spots, and properly masking trim — so the finish looks flawless.</p>
+        <p>Whether you're changing up a single room or repainting your whole home, we protect your floors and furniture and clean up completely when we're done.</p>
+        <div class="service-block__includes">
+          <h4>Includes</h4>
+          <ul>
+            <li>Living rooms & bedrooms</li>
+            <li>Kitchens & bathrooms</li>
+            <li>Ceilings & trim</li>
+            <li>Accent walls</li>
+            <li>Stairwells & hallways</li>
+          </ul>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px;">Get an Estimate</a>
       </div>
-
-      <div class="grid-2" style="max-width:1000px; margin:0 auto;">
-        <article class="card">
-          <div class="card__icon" aria-hidden="true">&#128715;</div>
-          <h3>Interior Painting</h3>
-          <p>Walls, ceilings, trim, doors, and whole-home repaints. Furniture moved and covered, hardware removed rather than taped around, and the room swept and walkable at the end of every day.</p>
-          <a href="interior-painting.html" class="arrow-link">Interior painting details &rarr;</a>
-        </article>
-
-        <article class="card">
-          <div class="card__icon" aria-hidden="true">&#127969;</div>
-          <h3>Exterior Painting</h3>
-          <p>Careful prep and durable finishes that protect your home and give it a fresh, lasting look. Washing, scraping, feathering, priming, and caulking before any finish coat goes on.</p>
-          <a href="exterior-painting.html" class="arrow-link">Exterior painting details &rarr;</a>
-        </article>
-
-        <article class="card">
-          <div class="card__icon" aria-hidden="true">&#128682;</div>
-          <h3>Cabinet Painting</h3>
-          <p>Doors and hardware off and labeled, surfaces degreased and bonded-primed, finish coats sprayed for a smooth surface. A big change to a kitchen without replacing anything.</p>
-          <a href="cabinet-painting.html" class="arrow-link">Cabinet painting details &rarr;</a>
-        </article>
-
-        <article class="card">
-          <div class="card__icon" aria-hidden="true">&#129717;</div>
-          <h3>Deck Staining</h3>
-          <p>Washed, dried properly, sanded where it needs it, then stained board by board. Transparent, semi-transparent, or solid depending on your wood and the look you&rsquo;re after.</p>
-          <a href="deck-staining.html" class="arrow-link">Deck staining details &rarr;</a>
-        </article>
-      </div>
+      <div class="service-block__visual">[ Add interior photo ]</div>
     </div>
-  </section>
 
-  <!-- HOW WE WORK -->
-  <section class="section" style="background:var(--white); border-top:1px solid var(--cream-dark);">
-    <div class="container">
-      <div class="section-header">
-        <span class="tag">The Same Every Time</span>
-        <h2>What Every Job Includes</h2>
-        <p>Whichever service you book, this part doesn&rsquo;t change.</p>
+    <!-- Exterior -->
+    <div class="service-block service-block--reverse" id="exterior">
+      <div class="service-block__text">
+        <span class="tag">Exterior Painting</span>
+        <h2>Curb Appeal That Lasts</h2>
+        <p>Your home's exterior takes a beating year-round. We properly clean, prime, and paint every surface to create a finish that not only looks great but holds up against weather, UV, and moisture.</p>
+        <p>We take our time on prep — scraping, sanding, caulking gaps — because we know that's where lasting results come from.</p>
+        <div class="service-block__includes">
+          <h4>Includes</h4>
+          <ul>
+            <li>Siding & trim</li>
+            <li>Doors & shutters</li>
+            <li>Garages & porches</li>
+            <li>Fascia & soffits</li>
+            <li>Fences & railings</li>
+          </ul>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px;">Get an Estimate</a>
       </div>
-      <div class="steps">
-        <div class="step">
-          <span class="step__num">01</span>
-          <h3>A real walkthrough</h3>
-          <p>We look at the actual work in person, ask questions, and tell you what we&rsquo;d recommend &mdash; including when something doesn&rsquo;t need doing yet.</p>
-        </div>
-        <div class="step">
-          <span class="step__num">02</span>
-          <h3>A written estimate</h3>
-          <p>The scope, the materials, and the price in writing. If something changes mid-job, we talk to you before acting on it.</p>
-        </div>
-        <div class="step">
-          <span class="step__num">03</span>
-          <h3>Protection &amp; prep</h3>
-          <p>Covering, masking, patching, sanding, and priming. It&rsquo;s the slowest part of the work and the reason the finish holds up.</p>
-        </div>
-        <div class="step">
-          <span class="step__num">04</span>
-          <h3>A final walkthrough</h3>
-          <p>We go through the finished work with you in daylight and handle touch-ups before we pack up and leave.</p>
-        </div>
-      </div>
+      <div class="service-block__visual">[ Add exterior photo ]</div>
     </div>
-  </section>
 
-  <!-- GALLERY LINK -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="tag">Our Work</span>
-        <h2>See Finished Projects</h2>
-        <p>Before-and-after photos organized by the type of work, from homes around Montgomery County and the surrounding suburbs.</p>
+    <!-- Cabinets -->
+    <div class="service-block" id="cabinets">
+      <div class="service-block__text">
+        <span class="tag">Cabinet Painting</span>
+        <h2>Kitchen Refresh Without the Renovation</h2>
+        <p>Cabinet painting is one of the highest-impact upgrades you can make to your home. A properly done cabinet paint job looks and feels brand new — and costs a fraction of a full replacement.</p>
+        <p>We remove doors and hardware, sand thoroughly, apply a bonding primer, and spray a smooth topcoat for a factory-like finish that won't chip or peel.</p>
+        <div class="service-block__includes">
+          <h4>Includes</h4>
+          <ul>
+            <li>Kitchen cabinets</li>
+            <li>Bathroom vanities</li>
+            <li>Built-ins & shelving</li>
+            <li>Hardware reinstallation</li>
+          </ul>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px;">Get an Estimate</a>
       </div>
-      <div class="gallery-nav">
-        <a href="gallery.html#interior">Interior Painting</a>
-        <a href="gallery.html#exterior">Exterior Painting</a>
-        <a href="gallery.html#cabinets">Cabinet Painting</a>
-        <a href="gallery.html#decks">Deck Staining</a>
-      </div>
-      <p style="text-align:center; margin-top:30px;">
-        <a href="gallery.html" class="btn btn-outline-dark">Browse the full gallery</a>
-      </p>
+      <div class="service-block__visual">[ Add cabinet photo ]</div>
     </div>
-  </section>
 
-  <!-- CTA -->
+    <!-- Deck Staining -->
+    <div class="service-block service-block--reverse" id="deck">
+      <div class="service-block__text">
+        <span class="tag">Deck Staining</span>
+        <h2>Protect and Beautify Your Outdoor Space</h2>
+        <p>A well-stained deck doesn't just look great — it's protected from moisture, sun, and foot traffic. We power wash, sand, and apply quality stain that penetrates deep and keeps your deck looking its best for years.</p>
+        <p>We'll help you choose the right stain color and opacity level for your deck's wood type and your home's style.</p>
+        <div class="service-block__includes">
+          <h4>Includes</h4>
+          <ul>
+            <li>Power washing & prep</li>
+            <li>Sanding & cleaning</li>
+            <li>Solid or semi-transparent stain</li>
+            <li>Railings & stairs</li>
+          </ul>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px;">Get an Estimate</a>
+      </div>
+      <div class="service-block__visual">[ Add deck photo ]</div>
+    </div>
+
+  </div>
+
+  <!-- CTA BAND -->
   <section class="cta-band">
     <div class="container">
-      <span class="tag">Ready When You Are</span>
-      <h2>Get a Free Estimate</h2>
-      <p>Tell us what you&rsquo;re thinking about and we&rsquo;ll put together a detailed written estimate &mdash; no pressure, no obligation.</p>
-      <a href="contact.html" class="btn btn-accent">Get a Free Estimate</a>
-      <p class="cta-phone">Prefer to talk? Call <a href="tel:+16103508823">(610) 350-8823</a>.</p>
+      <span class="tag" style="color:#8fc4a8;">Not Sure What You Need?</span>
+      <h2>Let's Talk</h2>
+      <p>We're happy to walk through your project and help you figure out the best path forward. No pressure.</p>
+      <a href="contact.html" class="btn btn-outline">Get a Free Estimate</a>
     </div>
   </section>
-
-  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <div class="footer__grid footer__grid--4">
+      <div class="footer__grid">
         <div>
           <div class="footer__brand-name">Acres Painting</div>
-          <p class="footer__tagline">Interior and exterior painting, cabinet painting, and deck staining for homes across Montgomery County and the Philadelphia suburbs.</p>
-          <div class="footer__social">
-            <a href="https://www.facebook.com/people/AcresPainting/61590698252613/" target="_blank" rel="noopener noreferrer" aria-label="Follow Acres Painting on Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
-            <a href="https://www.instagram.com/acrespainting/" target="_blank" rel="noopener noreferrer" aria-label="Follow Acres Painting on Instagram"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+          <p class="footer__tagline">Professional painting services with an eye for detail and a commitment to quality you can count on.</p>
+          <div class="footer__social" style="margin-top:20px;">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="YouTube">▶</a>
           </div>
         </div>
         <div>
-          <h4>Services</h4>
+          <h4>Quick Links</h4>
           <ul>
-            <li><a href="interior-painting.html">Interior Painting</a></li>
-            <li><a href="exterior-painting.html">Exterior Painting</a></li>
-            <li><a href="cabinet-painting.html">Cabinet Painting</a></li>
-            <li><a href="deck-staining.html">Deck Staining</a></li>
-            <li><a href="services.html">All Services</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
         <div>
-          <h4>Service Areas</h4>
+          <h4>Contact</h4>
           <ul>
-            <li><a href="areas/blue-bell.html">Blue Bell</a></li>
-            <li><a href="areas/collegeville.html">Collegeville</a></li>
-            <li><a href="areas/king-of-prussia.html">King of Prussia</a></li>
-            <li><a href="areas/pottstown.html">Pottstown</a></li>
-            <li><a href="areas.html">All Service Areas</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="reviews.html">Reviews</a></li>
-            <li><a href="contact.html">Get a Free Estimate</a></li>
-            <li><a href="tel:+16103508823">(610) 350-8823</a></li>
             <li><a href="mailto:info@acrespainting.com">info@acrespainting.com</a></li>
+            <li><a href="contact.html">Request an Estimate</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__bottom">
-        <span>&copy; 2026 Acres Painting. All rights reserved.</span>
-        <span>Serving Montgomery County &amp; the Philadelphia suburbs.</span>
+        <span>© 2026 Acres Painting. All rights reserved.</span>
+        <span>Built with care.</span>
       </div>
     </div>
   </footer>
 
   <script>
-    (function () {
-      var toggle = document.getElementById('navToggle');
-      var links  = document.getElementById('navLinks');
-      if (!toggle || !links) return;
-      toggle.addEventListener('click', function () {
-        var open = links.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    })();
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
   </script>
-
 </body>
 </html>
