@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us | Acres Painting</title>
+  <title>Free Painting Estimate | Acres Painting PA</title>
+  <meta name="description" content="Request a free painting estimate from Acres Painting. Serving Montgomery County and the Philadelphia suburbs for interior, exterior, cabinet painting and deck staining." />
+  <link rel="canonical" href="https://acrespainting.com/contact.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Acres Painting" />
+  <meta property="og:title" content="Free Painting Estimate | Acres Painting PA" />
+  <meta property="og:description" content="Request a free painting estimate from Acres Painting. Serving Montgomery County and the Philadelphia suburbs." />
+  <meta property="og:url" content="https://acrespainting.com/contact.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
@@ -15,9 +26,8 @@
       align-items: start;
     }
 
-    /* Left: Info + Social */
     .contact-info h2 { margin-bottom: 14px; }
-    .contact-info p  { margin-bottom: 28px; font-size: 0.97rem; }
+    .contact-info p  { margin-bottom: 24px; font-size: 0.97rem; }
 
     .contact-detail {
       display: flex;
@@ -26,7 +36,7 @@
       margin-bottom: 22px;
     }
     .contact-detail__icon {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       width: 44px; height: 44px;
       border-radius: 50%;
       background: var(--cream-dark);
@@ -41,10 +51,7 @@
       color: var(--green);
       margin-bottom: 3px;
     }
-    .contact-detail__text span {
-      font-size: 0.95rem;
-      color: var(--text-mid);
-    }
+    .contact-detail__text span { font-size: 0.95rem; color: var(--text-mid); }
     .contact-detail__text a {
       color: var(--green);
       font-weight: 500;
@@ -54,9 +61,8 @@
     }
     .contact-detail__text a:hover { text-decoration-color: var(--green); }
 
-    /* Social buttons */
-    .social-section { margin-top: 36px; }
-    .social-section h4 {
+    .social-section { margin-top: 34px; }
+    .social-section h3 {
       font-family: var(--font-sans);
       font-size: 0.8rem;
       letter-spacing: 0.1em;
@@ -73,15 +79,14 @@
       border-radius: var(--radius);
       font-size: 0.88rem;
       font-weight: 600;
-      transition: all var(--transition);
+      transition: opacity var(--transition);
       border: 1.5px solid;
     }
-    .social-btn--fb   { color: #1877F2; border-color: #1877F2; }
-    .social-btn--ig   { color: #E1306C; border-color: #E1306C; }
-    .social-btn--yt   { color: #FF0000; border-color: #FF0000; }
+    .social-btn--fb { color: #1877F2; border-color: #1877F2; }
+    .social-btn--ig { color: #C13584; border-color: #C13584; }
+    .social-btn--tt { color: var(--green); border-color: var(--green); }
     .social-btn:hover { opacity: 0.75; }
 
-    /* Right: Estimate Form */
     .estimate-form-card {
       background: var(--white);
       border: 1px solid var(--cream-dark);
@@ -93,19 +98,11 @@
     .estimate-form-card .subtitle {
       font-size: 0.9rem;
       color: var(--text-mid);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 18px;
-    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; margin-bottom: 18px; }
     .form-group label {
       font-size: 0.82rem;
       font-weight: 600;
@@ -117,26 +114,37 @@
     .form-group input,
     .form-group select,
     .form-group textarea {
-      padding: 11px 14px;
+      padding: 12px 14px;
       border: 1.5px solid var(--cream-dark);
       border-radius: var(--radius);
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-family: var(--font-sans);
       color: var(--text-dark);
       background: var(--cream);
       transition: border-color var(--transition);
       outline: none;
+      width: 100%;
     }
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus { border-color: var(--green); }
-    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group input[aria-invalid="true"],
+    .form-group select[aria-invalid="true"] { border-color: #b3261e; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .field-error {
+      color: #b3261e;
+      font-size: 0.82rem;
+      margin-top: 5px;
+      display: none;
+    }
+    .field-error.show { display: block; }
 
     .form-note {
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       color: var(--text-mid);
       margin-bottom: 20px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       background: var(--cream);
       border-radius: var(--radius);
       border-left: 3px solid var(--green);
@@ -144,8 +152,21 @@
 
     .form-submit { width: 100%; font-size: 1rem; padding: 15px; }
 
+    .form-success {
+      display: none;
+      background: var(--cream);
+      border: 1px solid var(--cream-dark);
+      border-left: 4px solid var(--green-light);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .form-success.show { display: block; }
+    .form-success h3 { margin-bottom: 10px; font-size: 1.15rem; }
+    .form-success p { font-size: 0.92rem; margin-bottom: 12px; }
+    .form-success p:last-child { margin-bottom: 0; }
+
     @media (max-width: 860px) {
-      .contact-layout { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; gap: 44px; }
       .form-row { grid-template-columns: 1fr; }
       .estimate-form-card { padding: 28px 20px; }
     }
@@ -153,27 +174,44 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <!-- NAVBAR -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="container navbar__inner">
       <a href="index.html" class="navbar__logo">Acres <span>Painting</span></a>
-      <div class="navbar__toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <button class="navbar__toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
       <ul class="navbar__links" id="navLinks">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="services.html">Services</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="contact.html" class="active">Contact Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="navbar__cta active" aria-current="page">Get a Free Estimate</a></li>
       </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <!-- BREADCRUMBS -->
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Free Estimate</span></li>
+      </ol>
     </div>
   </nav>
 
   <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
-      <span class="tag" style="color:#8fc4a8;">Get in Touch</span>
-      <h1>Contact Us</h1>
-      <p>Request a free estimate or reach out with any questions — we'd love to hear about your project.</p>
+      <span class="tag">Free Estimates</span>
+      <h1>Request a Free Painting Estimate</h1>
+      <p>Tell us about your project and we&rsquo;ll come out, look at the actual work, and send you a detailed written estimate.</p>
     </div>
   </section>
 
@@ -182,39 +220,62 @@
     <div class="container">
       <div class="contact-layout">
 
-        <!-- LEFT: Info + Social -->
+        <!-- LEFT: Info -->
         <div class="contact-info">
           <span class="tag">Get in Touch</span>
-          <h2>Let's Talk About Your Project</h2>
-          <p>Fill out the estimate form and we'll draft a detailed quote based on the info you provide. We'll follow up within 24 hours to confirm details.</p>
+          <h2>What happens next</h2>
+          <p>Send us the form and we&rsquo;ll get back to you to arrange a time to walk through the project. Estimates are free, written, and come with no obligation &mdash; and we&rsquo;ll tell you honestly if we think something doesn&rsquo;t need doing yet.</p>
 
           <div class="contact-detail">
-            <div class="contact-detail__icon">📧</div>
+            <div class="contact-detail__icon" aria-hidden="true">&#9742;</div>
+            <div class="contact-detail__text">
+              <strong>Phone</strong>
+              <span><a href="tel:+16103508823">(610) 350-8823</a></span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail__icon" aria-hidden="true">&#9993;</div>
             <div class="contact-detail__text">
               <strong>Email</strong>
               <span><a href="mailto:info@acrespainting.com">info@acrespainting.com</a></span>
             </div>
           </div>
 
-          <!-- Social Media Section -->
+          <div class="contact-detail">
+            <div class="contact-detail__icon" aria-hidden="true">&#128205;</div>
+            <div class="contact-detail__text">
+              <strong>Service Area</strong>
+              <span>Montgomery County and the surrounding Philadelphia suburbs, including Chester, Bucks, Berks and Philadelphia counties. <a href="areas.html">See all service areas</a>.</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail__icon" aria-hidden="true">&#128396;</div>
+            <div class="contact-detail__text">
+              <strong>Services</strong>
+              <span>
+                <a href="interior-painting.html">Interior painting</a>,
+                <a href="exterior-painting.html">exterior painting</a>,
+                <a href="cabinet-painting.html">cabinet painting</a>, and
+                <a href="deck-staining.html">deck staining</a>.
+              </span>
+            </div>
+          </div>
+
           <div class="social-section">
-            <h4>Follow Us</h4>
+            <h3>Find us elsewhere</h3>
             <div class="social-buttons">
-              <!--
-                PASTE YOUR SOCIAL LINKS BELOW when they're ready.
-                Replace href="#" with your actual profile URL.
-              -->
-              <a href="#" class="social-btn social-btn--fb" target="_blank" rel="noopener">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+              <a href="https://www.facebook.com/people/AcresPainting/61590698252613/" class="social-btn social-btn--fb" target="_blank" rel="noopener noreferrer" aria-label="Follow Acres Painting on Facebook">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
                 Facebook
               </a>
-              <a href="#" class="social-btn social-btn--ig" target="_blank" rel="noopener">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              <a href="https://www.instagram.com/acrespainting/" class="social-btn social-btn--ig" target="_blank" rel="noopener noreferrer" aria-label="Follow Acres Painting on Instagram">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
                 Instagram
               </a>
-              <a href="#" class="social-btn social-btn--yt" target="_blank" rel="noopener">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-                YouTube
+              <a href="https://www.thumbtack.com/pa/pottstown/pressure-washing/acres-painting/service/481504024234639362" class="social-btn social-btn--tt" target="_blank" rel="noopener noreferrer">
+                Reviews on Thumbtack
               </a>
             </div>
           </div>
@@ -223,163 +284,260 @@
         <!-- RIGHT: Estimate Form -->
         <div class="estimate-form-card">
           <span class="tag">Free Estimate</span>
-          <h2>Request an Estimate</h2>
-          <p class="subtitle">Fill out the form below. Clicking "Send Estimate Request" will open your email app with a pre-drafted message ready to send.</p>
+          <h2>Tell Us About Your Project</h2>
+          <p class="subtitle">The more detail you give us, the more accurate the estimate. Fields marked with * are required.</p>
 
           <div class="form-note">
-            💡 This will open your email client with your information pre-filled. Just hit send — and we'll follow up shortly.
+            Submitting this form opens your email app with everything filled in &mdash; just press send. If nothing opens, email us at <a href="mailto:info@acrespainting.com" style="color:var(--green); font-weight:600;">info@acrespainting.com</a> or call <a href="tel:+16103508823" style="color:var(--green); font-weight:600;">(610) 350-8823</a>.
           </div>
 
-          <form id="estimateForm" onsubmit="sendEstimateEmail(event)">
+          <form id="estimateForm" novalidate>
             <div class="form-row">
               <div class="form-group">
                 <label for="firstName">First Name *</label>
-                <input type="text" id="firstName" required placeholder="Jane" />
+                <input type="text" id="firstName" name="firstName" required autocomplete="given-name" placeholder="Jane" />
+                <span class="field-error" id="firstName-error">Please enter your first name.</span>
               </div>
               <div class="form-group">
                 <label for="lastName">Last Name *</label>
-                <input type="text" id="lastName" required placeholder="Smith" />
+                <input type="text" id="lastName" name="lastName" required autocomplete="family-name" placeholder="Smith" />
+                <span class="field-error" id="lastName-error">Please enter your last name.</span>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="email">Email Address *</label>
-                <input type="email" id="email" required placeholder="jane@example.com" />
+                <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" placeholder="jane@example.com" />
+                <span class="field-error" id="email-error">Please enter a valid email address.</span>
               </div>
               <div class="form-group">
                 <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" placeholder="(555) 000-0000" />
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 000-0000" />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="address">Property Address</label>
-              <input type="text" id="address" placeholder="123 Main St, City, State" />
+              <label for="address">Property Address or Town</label>
+              <input type="text" id="address" name="address" autocomplete="street-address" placeholder="123 Main St, Blue Bell, PA" />
             </div>
 
             <div class="form-group">
               <label for="serviceType">Service Needed *</label>
-              <select id="serviceType" required>
-                <option value="" disabled selected>Select a service…</option>
+              <select id="serviceType" name="serviceType" required>
+                <option value="" disabled selected>Select a service&hellip;</option>
                 <option value="Interior Painting">Interior Painting</option>
                 <option value="Exterior Painting">Exterior Painting</option>
                 <option value="Cabinet Painting">Cabinet Painting</option>
                 <option value="Deck Staining">Deck Staining</option>
-                <option value="Multiple / Not Sure">Multiple / Not Sure</option>
+                <option value="Multiple / Not Sure">Multiple / Not sure</option>
               </select>
+              <span class="field-error" id="serviceType-error">Please choose a service.</span>
             </div>
 
             <div class="form-group">
               <label for="projectDetails">Project Details</label>
-              <textarea id="projectDetails" placeholder="Describe your project — number of rooms, square footage, any specific areas, timeline, etc."></textarea>
+              <textarea id="projectDetails" name="projectDetails" placeholder="Number of rooms, rough square footage, which surfaces, any colors you have in mind, and anything you already know needs repair."></textarea>
             </div>
 
             <div class="form-group">
               <label for="timeline">Desired Timeline</label>
-              <select id="timeline">
+              <select id="timeline" name="timeline">
                 <option value="" disabled selected>When are you hoping to start?</option>
-                <option value="ASAP">As soon as possible</option>
-                <option value="1-2 months">Within 1–2 months</option>
-                <option value="3-6 months">Within 3–6 months</option>
-                <option value="Just exploring">Just exploring options</option>
+                <option value="As soon as possible">As soon as possible</option>
+                <option value="Within 1-2 months">Within 1&ndash;2 months</option>
+                <option value="Within 3-6 months">Within 3&ndash;6 months</option>
+                <option value="Just exploring options">Just exploring options</option>
               </select>
             </div>
 
-            <button type="submit" class="btn btn-primary form-submit">Send Estimate Request →</button>
+            <button type="submit" class="btn btn-primary form-submit">Send Estimate Request</button>
           </form>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <h3>Your email is ready to send</h3>
+            <p>We&rsquo;ve opened your email app with the details filled in. <strong>Your request isn&rsquo;t sent until you press send in your email app.</strong></p>
+            <p>Nothing opened? Email us at <a href="mailto:info@acrespainting.com" style="color:var(--green); font-weight:600;">info@acrespainting.com</a> or call <a href="tel:+16103508823" style="color:var(--green); font-weight:600;">(610) 350-8823</a> and mention the service you need and your town.</p>
+            <p><button type="button" class="btn btn-outline-dark" id="againBtn">Edit the form again</button></p>
+          </div>
         </div>
 
       </div>
     </div>
   </section>
 
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container">
+      <span class="tag">While You&rsquo;re Here</span>
+      <h2>See Our Work</h2>
+      <p>Browse before-and-after photos by project type, or read reviews from homeowners we&rsquo;ve worked with.</p>
+      <a href="gallery.html" class="btn btn-accent">Browse the gallery</a>
+    </div>
+  </section>
+
+  </main>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <div class="footer__grid">
+      <div class="footer__grid footer__grid--4">
         <div>
           <div class="footer__brand-name">Acres Painting</div>
-          <p class="footer__tagline">Professional painting services with an eye for detail and a commitment to quality you can count on.</p>
-          <div class="footer__social" style="margin-top:20px;">
-            <a href="#" aria-label="Facebook">f</a>
-            <a href="#" aria-label="Instagram">in</a>
-            <a href="#" aria-label="YouTube">▶</a>
+          <p class="footer__tagline">Interior and exterior painting, cabinet painting, and deck staining for homes across Montgomery County and the Philadelphia suburbs.</p>
+          <div class="footer__social">
+            <a href="https://www.facebook.com/people/AcresPainting/61590698252613/" target="_blank" rel="noopener noreferrer" aria-label="Follow Acres Painting on Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+            <a href="https://www.instagram.com/acrespainting/" target="_blank" rel="noopener noreferrer" aria-label="Follow Acres Painting on Instagram"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
           </div>
         </div>
         <div>
-          <h4>Quick Links</h4>
+          <h4>Services</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="interior-painting.html">Interior Painting</a></li>
+            <li><a href="exterior-painting.html">Exterior Painting</a></li>
+            <li><a href="cabinet-painting.html">Cabinet Painting</a></li>
+            <li><a href="deck-staining.html">Deck Staining</a></li>
+            <li><a href="services.html">All Services</a></li>
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h4>Service Areas</h4>
           <ul>
+            <li><a href="areas/blue-bell.html">Blue Bell</a></li>
+            <li><a href="areas/collegeville.html">Collegeville</a></li>
+            <li><a href="areas/king-of-prussia.html">King of Prussia</a></li>
+            <li><a href="areas/pottstown.html">Pottstown</a></li>
+            <li><a href="areas.html">All Service Areas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Get a Free Estimate</a></li>
+            <li><a href="tel:+16103508823">(610) 350-8823</a></li>
             <li><a href="mailto:info@acrespainting.com">info@acrespainting.com</a></li>
-            <li><a href="contact.html">Request an Estimate</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© 2026 Acres Painting. All rights reserved.</span>
-        <span>Built with care.</span>
+        <span>&copy; 2026 Acres Painting. All rights reserved.</span>
+        <span>Serving Montgomery County &amp; the Philadelphia suburbs.</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // Mobile nav
-    document.getElementById('navToggle').addEventListener('click', function() {
-      document.getElementById('navLinks').classList.toggle('open');
-    });
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var links  = document.getElementById('navLinks');
+      if (toggle && links) {
+        toggle.addEventListener('click', function () {
+          var open = links.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
 
-    // Estimate form → pre-drafted mailto
-    function sendEstimateEmail(e) {
-      e.preventDefault();
+      var form    = document.getElementById('estimateForm');
+      var success = document.getElementById('formSuccess');
+      var again   = document.getElementById('againBtn');
+      if (!form) return;
 
-      const first    = document.getElementById('firstName').value.trim();
-      const last     = document.getElementById('lastName').value.trim();
-      const email    = document.getElementById('email').value.trim();
-      const phone    = document.getElementById('phone').value.trim() || 'Not provided';
-      const address  = document.getElementById('address').value.trim() || 'Not provided';
-      const service  = document.getElementById('serviceType').value;
-      const details  = document.getElementById('projectDetails').value.trim() || 'No additional details provided.';
-      const timeline = document.getElementById('timeline').value || 'Not specified';
+      var required = ['firstName', 'lastName', 'email', 'serviceType'];
 
-      const subject = encodeURIComponent(`Estimate Request – ${first} ${last}`);
+      function setError(id, show) {
+        var field = document.getElementById(id);
+        var msg   = document.getElementById(id + '-error');
+        if (!field) return;
+        field.setAttribute('aria-invalid', show ? 'true' : 'false');
+        if (msg) msg.classList.toggle('show', show);
+      }
 
-      const body = encodeURIComponent(
-`Hi Acres Painting,
+      function validField(id) {
+        var field = document.getElementById(id);
+        var value = (field.value || '').trim();
+        if (!value) return false;
+        if (id === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        return true;
+      }
 
-I'd like to request a free estimate for my project. Here are my details:
+      // Clear a field's error as soon as the visitor fixes it.
+      required.forEach(function (id) {
+        var field = document.getElementById(id);
+        if (!field) return;
+        field.addEventListener('input',  function () { if (validField(id)) setError(id, false); });
+        field.addEventListener('change', function () { if (validField(id)) setError(id, false); });
+      });
 
-Name:     ${first} ${last}
-Email:    ${email}
-Phone:    ${phone}
-Address:  ${address}
+      function val(id, fallback) {
+        var field = document.getElementById(id);
+        var value = field ? (field.value || '').trim() : '';
+        return value || fallback;
+      }
 
-Service Requested: ${service}
-Desired Timeline:  ${timeline}
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
 
-Project Details:
-${details}
+        var firstInvalid = null;
+        required.forEach(function (id) {
+          var ok = validField(id);
+          setError(id, !ok);
+          if (!ok && !firstInvalid) firstInvalid = document.getElementById(id);
+        });
 
-Please feel free to reach out to schedule a time to walk through the project.
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
 
-Thank you,
-${first} ${last}`
-      );
+        var first = val('firstName', '');
+        var last  = val('lastName', '');
 
-      // ── UPDATE THIS EMAIL ADDRESS once your @acrespainting.com email is set up ──
-      const toEmail = 'info@acrespainting.com';
+        var subject = 'Estimate Request - ' + first + ' ' + last;
 
-      window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
-    }
+        var body = [
+          'Hi Acres Painting,',
+          '',
+          'I would like to request a free estimate for my project. Here are my details:',
+          '',
+          'Name:    ' + first + ' ' + last,
+          'Email:   ' + val('email', ''),
+          'Phone:   ' + val('phone', 'Not provided'),
+          'Address: ' + val('address', 'Not provided'),
+          '',
+          'Service Requested: ' + val('serviceType', 'Not specified'),
+          'Desired Timeline:  ' + val('timeline', 'Not specified'),
+          '',
+          'Project Details:',
+          val('projectDetails', 'No additional details provided.'),
+          '',
+          'Thank you,',
+          first + ' ' + last
+        ].join('\n');
+
+        var href = 'mailto:info@acrespainting.com'
+                 + '?subject=' + encodeURIComponent(subject)
+                 + '&body='    + encodeURIComponent(body);
+
+        window.location.href = href;
+
+        form.style.display = 'none';
+        if (success) {
+          success.classList.add('show');
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      if (again) {
+        again.addEventListener('click', function () {
+          if (success) success.classList.remove('show');
+          form.style.display = '';
+          form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    })();
   </script>
 
 </body>

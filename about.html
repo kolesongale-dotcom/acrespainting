@@ -3,169 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About | Acres Painting</title>
+  <title>About Acres Painting | Montgomery County PA Painter</title>
+  <meta name="description" content="Acres Painting is a local Pennsylvania painting company serving Montgomery County and the Philadelphia suburbs. How we work, what we value, and what to expect." />
+  <link rel="canonical" href="https://acrespainting.com/about.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Acres Painting" />
+  <meta property="og:title" content="About Acres Painting | Montgomery County PA Painter" />
+  <meta property="og:description" content="Acres Painting is a local Pennsylvania painting company serving Montgomery County and the Philadelphia suburbs. How we work, what we value, and what to expect." />
+  <meta property="og:url" content="https://acrespainting.com/about.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .about-story {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .about-story__text h2 { margin-bottom: 18px; }
-    .about-story__text p  { margin-bottom: 16px; font-size: 0.97rem; }
-    .about-story__visual {
-      background: var(--green);
-      border-radius: 12px;
-      min-height: 400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(245,240,232,0.3);
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    .value-card {
-      background: var(--white);
-      border: 1px solid var(--cream-dark);
-      border-radius: 10px;
-      padding: 32px 28px;
-      text-align: center;
-    }
-    .value-card__icon { font-size: 2rem; margin-bottom: 16px; }
-    .value-card h3 { margin-bottom: 10px; font-size: 1.05rem; }
-    .value-card p  { font-size: 0.9rem; }
-
-    @media (max-width: 720px) {
-      .about-story { grid-template-columns: 1fr; gap: 36px; }
-      .values-grid { grid-template-columns: 1fr; }
-      .about-story__visual { min-height: 220px; }
-    }
-  </style>
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <!-- NAVBAR -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="container navbar__inner">
       <a href="index.html" class="navbar__logo">Acres <span>Painting</span></a>
-      <div class="navbar__toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <button class="navbar__toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
       <ul class="navbar__links" id="navLinks">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" class="active">About</a></li>
         <li><a href="services.html">Services</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
+        <li><a href="contact.html" class="navbar__cta">Get a Free Estimate</a></li>
       </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <!-- BREADCRUMBS -->
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">About</span></li>
+      </ol>
     </div>
   </nav>
 
   <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
-      <span class="tag" style="color:#8fc4a8;">Who We Are</span>
+      <span class="tag">Who We Are</span>
       <h1>About Acres Painting</h1>
-      <p>A painting company built on hard work, honest pricing, and results that speak for themselves.</p>
+      <p>A local painting company in Pennsylvania, working in Montgomery County and the surrounding Philadelphia suburbs.</p>
     </div>
   </section>
 
   <!-- STORY -->
   <section class="section">
     <div class="container">
-      <div class="about-story">
-        <div class="about-story__text">
+      <div class="grid-2" style="gap:56px; align-items:start;">
+        <div>
           <span class="tag">Our Story</span>
-          <h2>Craftsmanship You Can See</h2>
-          <p>Acres Painting was founded on a simple belief: every home deserves to be treated with care. We bring the same level of attention and precision to every project — whether it's a single accent wall or a complete exterior repaint.</p>
-          <p>We take pride in our prep work, our clean job sites, and our commitment to finishing what we start. No shortcuts, no headaches — just a beautiful result you'll be proud of.</p>
-          <p>When you hire Acres Painting, you're getting a team that shows up on time, communicates clearly, and doesn't consider the job done until you're satisfied.</p>
-          <a href="contact.html" class="btn btn-primary" style="margin-top:8px;">Get a Free Estimate</a>
+          <h2>Why we started Acres Painting</h2>
+          <p style="margin-top:16px;">Ask around and you&rsquo;ll hear the same complaints about painters. Nobody called back. The crew showed up two days late, or not at all. The estimate turned into a different number at the end. The lines by the ceiling wobble if you look at them, and there&rsquo;s paint on the hinges.</p>
+          <p style="margin-top:14px;">None of that is hard to avoid. It just takes deciding that the boring parts of the job matter &mdash; answering the phone, showing up when you said, taping and covering properly, and taking the hardware off instead of cutting around it.</p>
+          <p style="margin-top:14px;">That&rsquo;s the whole idea behind Acres Painting. Do good work, charge what we quoted, clean up after ourselves, and be straight with people about what their house actually needs. It isn&rsquo;t a complicated business model. It&rsquo;s just one that a lot of homeowners around here have had trouble finding.</p>
+
+          <!--
+            ADD YOUR OWN STORY HERE.
+            This is the paragraph that will do the most work on the whole site.
+            A few sentences in your own words: who started the company and when,
+            how you got into painting, and what you were doing before.
+            Keep it specific and true — real details beat polished writing.
+          -->
+
+          <p style="margin-top:20px;">
+            <a href="contact.html" class="btn btn-primary">Get a Free Estimate</a>
+          </p>
         </div>
-        <div class="about-story__visual">
-          [ Add a photo here ]
+        <div class="media-placeholder" style="min-height:380px;">
+          <span class="media-placeholder__icon" aria-hidden="true">&#128100;</span>
+          <span>Add a photo of the owner or crew</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="section" style="background:var(--white); border-top:1px solid var(--cream-dark);">
+    <div class="container">
+      <div class="callout">
+        <span class="tag">Our Mission</span>
+        <h2>What we&rsquo;re trying to do here</h2>
+        <p>Our job is to give you a finish you&rsquo;re happy with, without making your life harder while we do it.</p>
+        <p>That means preparing surfaces properly instead of painting over problems, treating your house like somebody lives in it, telling you what we&rsquo;re doing and when, quoting a price and sticking to it, and not calling a job finished until you&rsquo;ve looked at it and agree that it is.</p>
+        <p>We&rsquo;d rather build a reputation in these towns one house at a time than be the cheapest name on a list.</p>
       </div>
     </div>
   </section>
 
   <!-- VALUES -->
-  <section class="section" style="background:var(--white); border-top:1px solid var(--cream-dark);">
+  <section class="section">
     <div class="container">
       <div class="section-header">
         <span class="tag">How We Work</span>
-        <h2>Our Values</h2>
+        <h2>What You Can Expect</h2>
+        <p>Four things we hold ourselves to on every job, whether it&rsquo;s one bedroom or the whole exterior.</p>
       </div>
-      <div class="values-grid">
-        <div class="value-card">
-          <div class="value-card__icon">🤝</div>
-          <h3>Honest Communication</h3>
-          <p>Clear estimates, realistic timelines, and no surprise charges. We tell you exactly what to expect from day one.</p>
-        </div>
-        <div class="value-card">
-          <div class="value-card__icon">🔍</div>
-          <h3>Attention to Detail</h3>
-          <p>Straight lines, clean edges, and proper prep. The details are what separate a good paint job from a great one.</p>
-        </div>
-        <div class="value-card">
-          <div class="value-card__icon">🌱</div>
-          <h3>Respect for Your Home</h3>
-          <p>We protect your furniture, clean up after ourselves, and treat your home the way we'd want ours treated.</p>
-        </div>
+      <div class="grid-2" style="max-width:920px; margin:0 auto;">
+        <article class="card">
+          <h3>Prep that actually gets done</h3>
+          <p>Patching, sanding, caulking, priming. It&rsquo;s the least glamorous part of painting and the part that decides whether the job still looks right in five years. We don&rsquo;t skip it to finish early, and we don&rsquo;t price a job as if we will.</p>
+        </article>
+        <article class="card">
+          <h3>Respect for your home</h3>
+          <p>Your floors get covered, your furniture gets moved and protected, and hardware comes off rather than getting taped around. We clean up at the end of each day &mdash; not just the last one &mdash; so you&rsquo;re not living around our mess for a week.</p>
+        </article>
+        <article class="card">
+          <h3>Communication you don&rsquo;t have to chase</h3>
+          <p>You&rsquo;ll know who&rsquo;s coming, what&rsquo;s happening that day, and where things stand. If we hit something unexpected behind the trim, you hear about it from us before we decide anything.</p>
+        </article>
+        <article class="card">
+          <h3>The price we quoted</h3>
+          <p>Estimates are written and detailed, so you can see what&rsquo;s included. The number at the end matches the number at the start unless you asked us to add something.</p>
+        </article>
+      </div>
+
+      <div class="callout" style="margin-top:44px;">
+        <h3 style="margin-bottom:10px;">Before we call it finished</h3>
+        <p style="margin-bottom:0;">Your satisfaction matters to us. We walk through the completed project with you and make sure the work meets your expectations &mdash; touch-ups included &mdash; before we pack up and leave.</p>
       </div>
     </div>
   </section>
 
+  <!-- LOCAL -->
+  <section class="section" style="background:var(--white); border-top:1px solid var(--cream-dark);">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Where We Work</span>
+        <h2>A Local Company</h2>
+        <p>We&rsquo;re based in Pennsylvania and work throughout Montgomery County and the surrounding Philadelphia suburbs &mdash; into Chester, Bucks, Berks, and Philadelphia counties as well.</p>
+      </div>
+      <p style="text-align:center; max-width:720px; margin:0 auto 26px;">Working locally means the houses are familiar. The older stock in these towns comes with plaster, layered paint going back decades, and trim profiles you don&rsquo;t see in newer construction &mdash; and the weather here is hard on exteriors. Knowing what we&rsquo;re walking into makes for better estimates and fewer surprises.</p>
+      <ul class="county-list">
+        <li>Montgomery County</li>
+        <li>Philadelphia County</li>
+        <li>Chester County</li>
+        <li>Bucks County</li>
+        <li>Berks County</li>
+      </ul>
+      <p style="text-align:center; margin-top:30px;">
+        <a href="areas.html" class="btn btn-outline-dark">See all service areas</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Got Questions?</span>
+        <h2>Common Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How long does a typical painting project take?</summary>
+          <p>A single interior room is usually one to two days. A whole-home interior or a full exterior typically runs three to seven days, depending on the size of the house and how much prep it needs. Exterior work also depends on the weather &mdash; we&rsquo;d rather wait a day than paint a damp surface. You&rsquo;ll get a realistic window in your written estimate.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need to move my furniture before you start?</summary>
+          <p>No. Moving and covering furniture is part of the job, along with protecting floors and removing hardware and switch plates. If there are small, fragile, or valuable items you&rsquo;d rather handle yourself, that&rsquo;s always welcome &mdash; but you don&rsquo;t need to empty the room before we arrive.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What kind of paint do you use?</summary>
+          <p>Premium, low-VOC products chosen for the surface they&rsquo;re going on &mdash; interior walls, exterior siding, cabinets, and decks all need different things. Low-VOC means less odor and a room you can use sooner. If you have a brand, product, or specific color you want us to use, we&rsquo;re happy to work with it.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are you licensed and insured?</summary>
+          <p>Yes. Acres Painting is fully licensed and insured, so your home and our crew are both covered for the whole project. If you&rsquo;d like to see documentation before we start, just ask &mdash; we&rsquo;re happy to provide it.</p>
+        </details>
+      </div>
+      <p style="text-align:center; margin-top:34px;">
+        Got a question that isn&rsquo;t here? <a href="contact.html" style="color:var(--green); text-decoration:underline;">Ask us directly</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container">
+      <span class="tag">Ready When You Are</span>
+      <h2>Get a Free Estimate</h2>
+      <p>Tell us about your project and we&rsquo;ll put together a detailed written estimate &mdash; no pressure, no obligation.</p>
+      <a href="contact.html" class="btn btn-accent">Get a Free Estimate</a>
+      <p class="cta-phone">Prefer to talk? Call <a href="tel:+16103508823">(610) 350-8823</a>.</p>
+    </div>
+  </section>
+
+  </main>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <div class="footer__grid">
+      <div class="footer__grid footer__grid--4">
         <div>
           <div class="footer__brand-name">Acres Painting</div>
-          <p class="footer__tagline">Professional painting services with an eye for detail and a commitment to quality you can count on.</p>
-          <div class="footer__social" style="margin-top:20px;">
-            <a href="#" aria-label="Facebook">f</a>
-            <a href="#" aria-label="Instagram">in</a>
-            <a href="#" aria-label="YouTube">▶</a>
+          <p class="footer__tagline">Interior and exterior painting, cabinet painting, and deck staining for homes across Montgomery County and the Philadelphia suburbs.</p>
+          <div class="footer__social">
+            <a href="https://www.facebook.com/people/AcresPainting/61590698252613/" target="_blank" rel="noopener noreferrer" aria-label="Follow Acres Painting on Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+            <a href="https://www.instagram.com/acrespainting/" target="_blank" rel="noopener noreferrer" aria-label="Follow Acres Painting on Instagram"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
           </div>
         </div>
         <div>
-          <h4>Quick Links</h4>
+          <h4>Services</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="interior-painting.html">Interior Painting</a></li>
+            <li><a href="exterior-painting.html">Exterior Painting</a></li>
+            <li><a href="cabinet-painting.html">Cabinet Painting</a></li>
+            <li><a href="deck-staining.html">Deck Staining</a></li>
+            <li><a href="services.html">All Services</a></li>
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h4>Service Areas</h4>
           <ul>
+            <li><a href="areas/blue-bell.html">Blue Bell</a></li>
+            <li><a href="areas/collegeville.html">Collegeville</a></li>
+            <li><a href="areas/king-of-prussia.html">King of Prussia</a></li>
+            <li><a href="areas/pottstown.html">Pottstown</a></li>
+            <li><a href="areas.html">All Service Areas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Get a Free Estimate</a></li>
+            <li><a href="tel:+16103508823">(610) 350-8823</a></li>
             <li><a href="mailto:info@acrespainting.com">info@acrespainting.com</a></li>
-            <li><a href="contact.html">Request an Estimate</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© 2026 Acres Painting. All rights reserved.</span>
-        <span>Built with care.</span>
+        <span>&copy; 2026 Acres Painting. All rights reserved.</span>
+        <span>Serving Montgomery County &amp; the Philadelphia suburbs.</span>
       </div>
     </div>
   </footer>
 
   <script>
-    document.getElementById('navToggle').addEventListener('click', function() {
-      document.getElementById('navLinks').classList.toggle('open');
-    });
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var links  = document.getElementById('navLinks');
+      if (!toggle || !links) return;
+      toggle.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
   </script>
+
 </body>
 </html>
